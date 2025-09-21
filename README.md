@@ -21,17 +21,30 @@ A sophisticated Streamlit application that combines the power of CrewAI agents w
 - Graceful fallback to local responses
 - Session state management
 
+## 🔑 How to Get OpenAI API Key
+
+1. **Visit OpenAI Platform**: Go to [https://platform.openai.com](https://platform.openai.com)
+2. **Sign Up/Login**: Create an account or log in to your existing account
+3. **Navigate to API Keys**: Click on your profile → "View API keys" or go directly to [API Keys page](https://platform.openai.com/api-keys)
+4. **Create New Key**: Click "Create new secret key"
+5. **Name Your Key**: Give it a descriptive name like "Vehicle Comparator App"
+6. **Copy & Save**: Copy the key immediately (you won't see it again!)
+7. **Set Usage Limits**: Consider setting usage limits in your OpenAI dashboard
+8. **Add Billing**: Add a payment method if you plan to use beyond free tier
+
+⚠️ **Important**: Never share your API key publicly or commit it to version control!
+
 ## 🚀 Quick Start
 
 ### Prerequisites
 - Python 3.8 or higher
-- OpenAI API key
+- OpenAI API key ([Get yours here](#-how-to-get-openai-api-key))
 
 ### Installation
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/ai-vehicle-comparator.git
+   git clone https://github.com/abhiyashthakur/ai-vehicle-comparator.git
    cd ai-vehicle-comparator
    ```
 
@@ -109,6 +122,7 @@ ai-vehicle-comparator/
 ├── app.py                   # Main Streamlit application
 ├── requirements.txt         # Python dependencies
 ├── README.md               # Project documentation
+├── CONTRIBUTING.md         # How to contribute
 ├── .gitignore              # Git ignore rules
 ├── .env.example            # Environment variables template
 └── LICENSE                 # MIT License
@@ -166,11 +180,10 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-Made with ❤️ by [Your Name]
+Made with ❤️ by Abhiyash Thakur
 
 ## 📞 Support
 
 If you have any questions or need help, please:
 - Open an issue on GitHub
-- Contact: [your-email@example.com]
-- Twitter: [@yourusername]
+- Contact: abhiyashthakur@proton.me

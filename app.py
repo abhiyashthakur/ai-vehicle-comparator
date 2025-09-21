@@ -17,11 +17,17 @@ if "OPENAI_API_KEY" not in os.environ:
 
 # Function to simulate typing effect
 def typing_effect(text, placeholder):
+    """Display text with typing effect"""
+    if len(text) > 500:  # For very long responses, reduce typing speed
+        speed = 0.01
+    else:
+        speed = 0.05
+    
     displayed_text = ""
     for char in text:
         displayed_text += char
         placeholder.markdown(displayed_text + "▋")  # Add cursor effect
-        time.sleep(0.05)  # Adjust speed here (0.02 = 20ms per character)
+        time.sleep(speed)
     placeholder.markdown(displayed_text)  # Final text without cursor
 
 st.set_page_config(page_title='Vehicle Comparator Agent')
@@ -82,10 +88,32 @@ with st.sidebar:
         st.success("✅ Vehicle Expert Agent")
         st.success("✅ Programming Expert Agent") 
         st.success("✅ AI Technology Expert Agent")
-        st.info("Ask anything about vehicles, programming, or AI!")
+        
+        st.markdown("---")
+        st.subheader("💡 Try asking:")
+        st.info("""
+        **🚗 Vehicle Questions:**
+        - Tesla vs BMW comparison
+        - Best fuel-efficient cars
+        - Electric vs hybrid cars
+        
+        **💻 Programming:**
+        - How to learn Python?
+        - What is machine learning?
+        - Explain variables in coding
+        
+        **🤖 AI & Tech:**
+        - What is agentic AI?
+        - Future of artificial intelligence
+        - Machine learning basics
+        """)
     else:
         st.error("❌ CrewAI agents offline")
         st.info("Using basic Q&A responses")
+        
+        st.markdown("---")
+        st.subheader("🔧 Troubleshooting")
+        st.warning("Make sure to enter a valid OpenAI API key to enable AI agents.")
 
 # dictionary in python
 question_bank = {
@@ -141,35 +169,36 @@ def get_crewai_response(question, topic_type="general"):
     
     try:
         # Determine which agent to use
-        if any(keyword in question.lower() for keyword in ['car', 'vehicle', 'sedan', 'suv', 'honda', 'toyota', 'tesla', 'bmw', 'fuel', 'electric', 'hybrid']):
+        question_lower = question.lower()
+        if any(keyword in question_lower for keyword in ['car', 'vehicle', 'sedan', 'suv', 'honda', 'toyota', 'tesla', 'bmw', 'fuel', 'electric', 'hybrid']):
             agent = vehicle_expert
-            task_description = f"Answer this vehicle-related question: {question}"
-        elif any(keyword in question.lower() for keyword in ['python', 'programming', 'code', 'coding', 'software', 'javascript', 'html']):
+            task_description = f"Answer this vehicle-related question comprehensively: {question}"
+        elif any(keyword in question_lower for keyword in ['python', 'programming', 'code', 'coding', 'software', 'javascript', 'html', 'css', 'java']):
             agent = programming_expert
-            task_description = f"Answer this programming question: {question}"
-        elif any(keyword in question.lower() for keyword in ['ai', 'artificial intelligence', 'machine learning', 'agentic', 'technology']):
+            task_description = f"Answer this programming question with clear explanations and examples: {question}"
+        elif any(keyword in question_lower for keyword in ['ai', 'artificial intelligence', 'machine learning', 'agentic', 'technology', 'neural', 'deep learning']):
             agent = ai_expert
-            task_description = f"Answer this AI/technology question: {question}"
+            task_description = f"Answer this AI/technology question with detailed insights: {question}"
         else:
             agent = ai_expert  # Default to AI expert for general questions
-            task_description = f"Answer this general question: {question}"
+            task_description = f"Answer this general question helpfully and informatively: {question}"
         
-        # Create task
+        # Create task with better output expectations
         task = Task(
             description=task_description,
             agent=agent,
-            expected_output="A comprehensive, helpful answer to the user's question"
+            expected_output="A comprehensive, helpful, and well-structured answer that directly addresses the user's question with relevant details and examples where appropriate."
         )
         
         # Create crew and execute
         crew = Crew(
             agents=[agent],
             tasks=[task],
-            verbose=True
+            verbose=False  # Set to False to reduce console output
         )
         
         result = crew.kickoff()
-        return str(result)
+        return str(result).strip()
         
     except Exception as e:
         st.error(f"CrewAI Error: {str(e)}")
